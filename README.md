@@ -19,8 +19,8 @@ Built with modern native Android technologies adhering to Jetpack Compose and Ma
 
 #### Privacy & Ad Blocker
 - **Built-in AdBlocker:** Filters advertisements and tracking network domains out-of-the-box via a lightweight local host-matching filter, reducing page size and layout clutter without external addons.
-- **Incognito Mode:** Browse without leaving traces; session cookies, web storage, and cache are kept temporary and cleared completely from memory when the tab is closed.
-- **Incognito-by-Default Preference:** Option to start the browser in a sandboxed, clean-slate privacy session every time it launches.
+- **Incognito Mode:** Browse without leaving local traces. No history or download records are saved, and the WebView does not accept new cookies or keep web storage. Cookies that normal tabs already stored can still be shared with incognito tabs (an Android WebView limitation); see [PRIVACY.md](PRIVACY.md).
+- **Incognito-by-Default Preference:** Option to start the browser in incognito mode every time it launches.
 
 #### Extension & Script Engine
 - **In-App Extensions:** Customize webpages and inject self-executing JavaScript extensions to curate your own surfing experience.
@@ -96,7 +96,7 @@ This project is licensed under the **Mozilla Public License 2.0 (MPL 2.0)**. See
 
 #### Gizlilik Tercihleri ve Reklam Filtresi
 - **Dahili AdFilter:** Üçüncü şahıs eklentilerine ihtiyaç duymadan, yerel bir ana makine (hostname) engelleme filtresiyle yaygın reklam ağlarını ve izleyicileri otomatik engeller.
-- **İz Bırakmayan Gizli Mod:** Web oturum çerezlerini, web depolamasını ve önbelleğini geçici oturum boyunca muhafaza eder ve gizli sekme kapatıldığında bellekten temizler.
+- **İz Bırakmayan Gizli Mod:** Gizli modda geçmiş ve indirme kaydı tutulmaz; WebView yeni çerez kabul etmez ve web depolaması kalıcı olarak saklanmaz. Not: Normal sekmelerde zaten saklanmış çerezler, Android WebView sınırlaması nedeniyle gizli sekmelerle paylaşılabilir. Ayrıntılar için [PRIVACY.md](PRIVACY.md) dosyasına bakın.
 - **Varsayılan Gizlilik Tercihi:** Uygulamanın her zaman korumalı ve iz bırakmayan gizli modda başlatılması seçeneği.
 
 #### Eklenti ve Script Yönetimi
