@@ -1238,7 +1238,13 @@ fun BrowserMainScreen(
                                 fileName
                             ).absolutePath
 
-                            viewModel.registerDownload(fileName, url, mimetype, path)
+                            // Incognito sessions must not leave download records in the app database.
+                            // The file itself is still saved by the system DownloadManager.
+                            val isIncogDownload = viewModel.privacyEnabled.value ||
+                                viewModel.tabs.value.find { it.id == key }?.isIncognito == true
+                            if (!isIncogDownload) {
+                                viewModel.registerDownload(fileName, url, mimetype, path)
+                            }
                             Toast.makeText(context, "$fileName ${Locales.getText(viewModel.appLanguage.value, "downloading")}", Toast.LENGTH_SHORT).show()
                         } catch (e: Exception) {
                             e.printStackTrace()

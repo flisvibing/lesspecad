@@ -65,6 +65,12 @@ secrets {
   defaultPropertiesFileName = ".env.example"
 }
 
+// Room writes exported schema JSON here so migrations can be tested.
+// Commit the generated files in app/schemas whenever the version changes.
+ksp {
+  arg("room.schemaLocation", "$projectDir/schemas")
+}
+
 // Some unused dependencies are commented out below instead of being removed.
 // This makes it easy to add them back in the future if needed.
 dependencies {

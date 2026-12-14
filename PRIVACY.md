@@ -40,10 +40,12 @@ You can delete any of this at any time from the in-app settings, or by clearing 
 - **DOM & Database Storage:** Local DOM and Web SQL storage are supported locally to ensure websites and online applications function correctly.
 
 ### Incognito Mode
-While incognito mode is active, your browsing session is fully isolated:
-- No history, search queries, bookmarks, or settings are committed to local disk storage.
-- Standard cache, DOM storage, and database features are restricted (using `LOAD_NO_CACHE`), and no persistent data is retained.
-- Closing an incognito session discards active navigation traces.
+While incognito mode is active:
+- Lesspecad does not save history entries or download records.
+- The WebView does not accept new cookies, DOM storage and databases are disabled, and the cache is not used (`LOAD_NO_CACHE`).
+- Closing an incognito tab removes its navigation history from the app.
+- Bookmarks you add and settings you change are still saved, because you chose to save them.
+- **Known limitation:** Android WebView keeps one app-wide cookie store. Cookies that normal tabs already stored can still be sent to sites in an incognito tab. Lesspecad does not yet fully isolate them. Until it does, use a clean session if this matters to you.
 
 ---
 
@@ -131,10 +133,11 @@ The exact contents of the list ship with each release in the source tree and can
 
 Lesspecad's backup feature is **cloudless**:
 
-- You can export your data (bookmarks, tabs, groups, settings, extension configs) into a single JSON file from settings.
+- You can export your data (bookmarks, history, extension configs, and selected settings) into a single JSON file from settings. Open tabs and tab groups are not included in the export.
 - You can import that JSON file on another device.
 - The file lives wherever you put it — your local storage, your own cloud drive, a USB stick, anywhere you choose.
 - Lesspecad never uploads this file anywhere on its own.
+- Android's automatic system backup is disabled for Lesspecad (`allowBackup="false"`). Your local database and preferences are not copied to Google Drive or transferred to a new device by the operating system.
 
 ---
 
